@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            border: 'hsl(var(--border))',
+            input: 'hsl(var(--input))',
+            ring: 'hsl(var(--ring))',
+            background: 'hsl(var(--background))',
+            foreground: 'hsl(var(--foreground))',
+            primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
+            secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
+            destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
+            muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
+            accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+            card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
+            popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
+          },
+          borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 2px)', sm: 'calc(var(--radius) - 4px)' },
+        }
+      }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+    <style>
+        :root { --background: 224 71% 4%; --foreground: 210 20% 98%; --card: 224 50% 8%; --card-foreground: 210 20% 98%; --popover: 224 50% 8%; --popover-foreground: 210 20% 98%; --primary: 220 70% 55%; --primary-foreground: 210 20% 98%; --secondary: 215 28% 17%; --secondary-foreground: 210 20% 98%; --muted: 215 28% 17%; --muted-foreground: 218 11% 65%; --accent: 215 28% 17%; --accent-foreground: 210 20% 98%; --destructive: 0 63% 31%; --destructive-foreground: 210 20% 98%; --border: 216 34% 17%; --input: 216 34% 17%; --ring: 220 70% 55%; --radius: 0.75rem; }
+        body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: 'Space Grotesk', system-ui, sans-serif; }
+        /* Warm off-white background */
+    --background: 42 35% 96%;
+    --foreground: 145 38% 11%;
+
+    /* Pure white cards */
+    --card: 0 0% 100%;
+    --card-foreground: 145 38% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 38% 11%;
+
+    /* Vivid sage green primary */
+    --primary: 142 46% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light stone secondary */
+    --secondary: 40 22% 90%;
+    --secondary-foreground: 145 28% 22%;
+
+    /* Light stone muted */
+    --muted: 40 20% 91%;
+    --muted-foreground: 145 16% 40%;
+
+    /* Earthy amber accent */
+    --accent: 35 78% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Terracotta red destructive */
+    --destructive: 10 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 18% 86%;
+    --input: 40 18% 86%;
+    --ring: 142 46% 40%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Deep forest dark background */
+    --background: 145 32% 7%;
+    --foreground: 42 32% 93%;
+
+    /* Dark card with forest warmth */
+    --card: 145 26% 11%;
+    --card-foreground: 42 32% 93%;
+
+    --popover: 145 26% 11%;
+    --popover-foreground: 42 32% 93%;
+
+    /* Lighter sage green for dark mode */
+    --primary: 142 44% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 145 22% 17%;
+    --secondary-foreground: 42 26% 84%;
+
+    --muted: 145 22% 17%;
+    --muted-foreground: 142 14% 58%;
+
+    /* Amber stays warm in dark mode */
+    --accent: 35 72% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 10 52% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 22% 19%;
+    --input: 145 22% 19%;
+    --ring: 142 44% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border box-sizing-border;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    @apply font-semibold tracking-tight;
+    line-height: 1.2;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-xl md:text-2xl; }
+  h5 { @apply text-lg md:text-xl; }
+  h6 { @apply text-base md:text-lg; }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  img {
+    @apply max-w-full h-auto;
+  }
+
+  button {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  input, textarea, select {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.4);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+  }
+
+  /* Selection */
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  /* Card base */
+  .card-base {
+    @apply rounded-2xl border bg-card shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  /* Button base */
+  .btn-base {
+    @apply rounded-lg px-4 py-2 font-medium transition-all duration-200 active:scale-95;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-primary text-primary-foreground hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply btn-base bg-secondary text-secondary-foreground hover:bg-muted;
+  }
+
+  .btn-outline {
+    @apply btn-base border border-border bg-transparent hover:bg-muted;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply rounded-lg border border-input bg-background px-3 py-2 text-sm transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1;
+    @apply placeholder:text-muted-foreground;
+  }
+
+  /* Badge */
+  .badge {
+    @apply rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary text-primary-foreground;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent text-accent-foreground;
+  }
+
+  .badge-muted {
+    @apply badge bg-muted text-muted-foreground;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Page section */
+  .page-section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Hover card lift */
+  .card-hover {
+    @apply hover:scale-[1.02] transition-transform duration-200;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--accent))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Nature hero overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--foreground) / 0.2) 0%,
+      hsl(var(--foreground) / 0.55) 60%,
+      hsl(var(--foreground) / 0.75) 100%
+    );
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    @apply border border-border rounded-2xl shadow-lg;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-border my-8;
+  }
+
+  /* Animate in */
+  .animate-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  /* Custom spacing helpers */
+  .space-section {
+    @apply py-20 md:py-28;
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Truncate multiline */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Aspect ratios */
+  .aspect-route-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-hero {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+/* Keyframe animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.6s linear infinite;
+  @apply rounded-lg;
+}
+
+/* Page transition animations */
+.page-enter {
+  animation: slideInFromBottom 0.5s ease-out forwards;
+}
+
+.fade-enter {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.scale-enter {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* Stagger children animation helper */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms;   }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms;  }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } = React;
+
+        /* Stubs for Next.js APIs */
+        const useRouter = () => ({ push: () => {}, back: () => {}, replace: () => {}, pathname: '/' });
+        const usePathname = () => '/';
+        const useSearchParams = () => new URLSearchParams();
+        const useParams = () => ({});
+        const cn = (...classes) => classes.filter(Boolean).join(' ');
+
+        
+
+
+
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Routes", href: "/routes" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+function NavBar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 60);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
+          scrolled
+            ? "bg-card/95 backdrop-blur-md shadow-sm border-b border-border"
+            : "bg-transparent"
+        )}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 md:h-20">
+            {/* Logo */}
+            <Link
+              href="/"
+              className="flex items-center gap-2 group flex-shrink-0"
+              onClick={() => setMobileOpen(false)}
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-center w-9 h-9 rounded-xl transition-all duration-300",
+                  "bg-primary/10 group-hover:bg-primary/20"
+                )}
+              >
+                <Leaf
+                  className="w-5 h-5 text-primary transition-transform duration-300 group-hover:rotate-12"
+                  strokeWidth={2}
+                />
+              </div>
+              <span
+                className={cn(
+                  "text-xl font-bold tracking-tight transition-colors duration-300",
+                  scrolled
+                    ? "text-foreground"
+                    : "text-foreground"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Ibiza
+                <span className="text-primary">Nature</span>
+              </span>
+            </a>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                    "text-muted-foreground hover:text-foreground hover:bg-muted/50",
+                    "after:absolute after:bottom-1 after:left-4 after:right-4 after:h-[2px]",
+                    "after:bg-primary after:rounded-full after:scale-x-0 after:transition-transform after:duration-200",
+                    "hover:after:scale-x-100"
+                  )}
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Desktop CTA */}
+            <div className="hidden md:flex items-center gap-3">
+              <Link
+                href="/routes"
+                className={cn(
+                  "inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold",
+                  "bg-primary text-primary-foreground",
+                  "hover:opacity-90 active:scale-95 transition-all duration-200",
+                  "shadow-sm hover:shadow-md"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Book a Route
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Mobile Hamburger */}
+            <button
+              className={cn(
+                "md:hidden flex items-center justify-center w-10 h-10 rounded-lg",
+                "text-foreground hover:bg-muted/50 transition-colors duration-200",
+                "active:scale-95"
+              )}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              <span
+                className={cn(
+                  "absolute transition-all duration-300",
+                  mobileOpen ? "opacity-100 rotate-0" : "opacity-0 rotate-90"
+                )}
+              >
+                <X className="w-5 h-5" />
+              </span>
+              <span
+                className={cn(
+                  "absolute transition-all duration-300",
+                  mobileOpen ? "opacity-0 -rotate-90" : "opacity-100 rotate-0"
+                )}
+              >
+                <Menu className="w-5 h-5" />
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        <div
+          className={cn(
+            "md:hidden overflow-hidden transition-all duration-300 ease-in-out",
+            "border-t border-border bg-card/98 backdrop-blur-md",
+            mobileOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
+          )}
+        >
+          <nav className="flex flex-col px-4 py-4 gap-1">
+            {NAV_LINKS.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "flex items-center px-4 py-3 rounded-xl text-base font-medium",
+                  "text-muted-foreground hover:text-foreground hover:bg-muted/50",
+                  "transition-all duration-200 active:scale-[0.98]",
+                  "animate-in slide-in-from-top-2 fade-in"
+                )}
+                style={{
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  animationDelay: `${i * 50}ms`,
+                  animationFillMode: "both",
+                }}
+              >
+                {link.label}
+              </a>
+            ))}
+
+            <div className="pt-3 pb-1 px-1">
+              <Link
+                href="/routes"
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl",
+                  "text-sm font-semibold bg-primary text-primary-foreground",
+                  "hover:opacity-90 active:scale-95 transition-all duration-200",
+                  "shadow-sm animate-in slide-in-from-top-2 fade-in"
+                )}
+                style={{
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  animationDelay: "200ms",
+                  animationFillMode: "both",
+                }}
+              >
+                Book a Route
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile overlay backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-background/60 backdrop-blur-sm md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+    </>
+  );
+}
+
+
+
+
+
+
+
+const DIFFICULTY_CONFIG: Record<
+  string,
+  { label; className }
+> = {
+  easy: {
+    label: "Easy",
+    className: "bg-muted text-muted-foreground border border-border",
+  },
+  moderate: {
+    label: "Moderate",
+    className: "bg-primary/10 text-primary border border-primary/20",
+  },
+  hard: {
+    label: "Hard",
+    className: "bg-primary/20 text-primary border border-primary/30",
+  },
+  expert: {
+    label: "Expert",
+    className: "bg-primary text-primary-foreground border border-primary",
+  },
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  hiking: "Hiking",
+  cycling: "Cycling",
+  kayaking: "Kayaking",
+  birdwatching: "Birdwatching",
+  snorkeling: "Snorkeling",
+  photography: "Photography",
+  multi_activity: "Multi-Activity",
+  wildlife: "Wildlife",
+  geological: "Geological",
+};
+
+function StarRating({ rating, count }: { rating; count? }) {
+  const full = Math.floor(rating);
+  const partial = rating - full;
+  const empty = 5 - Math.ceil(rating);
+
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: full }).map((_, i) => (
+          <Star
+            key={`full-${i}`}
+            size={13}
+            className="fill-primary text-primary"
+          />
+        ))}
+        {partial > 0 && (
+          <span className="relative inline-block">
+            <Star size={13} className="text-border" />
+            <span
+              className="absolute inset-0 overflow-hidden"
+              style={{ width: `${partial * 100}%` }}
+            >
+              <Star size={13} className="fill-primary text-primary" />
+            </span>
+          </span>
+        )}
+        {Array.from({ length: empty }).map((_, i) => (
+          <Star key={`empty-${i}`} size={13} className="text-border" />
+        ))}
+      </div>
+      <span className="text-xs font-medium text-foreground">
+        {rating.toFixed(1)}
+      </span>
+      {count !== undefined && (
+        <span className="text-xs text-muted-foreground">({count})</span>
+      )}
+    </div>
+  );
+}
+
+function RouteCard({
+  id,
+  title,
+  slug,
+  category,
+  difficulty,
+  distanceKm,
+  durationHours,
+  pricePerPerson,
+  rating,
+  reviewCount,
+  imageUrl,
+}) {
+  const difficultyKey = difficulty?.toLowerCase() ?? "easy";
+  const difficultyConfig =
+    DIFFICULTY_CONFIG[difficultyKey] ?? DIFFICULTY_CONFIG.easy;
+
+  const categoryLabel = CATEGORY_LABELS[category] ?? category;
+
+  const formattedDuration =
+    durationHours < 1
+      ? `${Math.round(durationHours * 60)}m`
+      : durationHours % 1 === 0
+      ? `${durationHours}h`
+      : `${Math.floor(durationHours)}h ${Math.round((durationHours % 1) * 60)}m`;
+
+  const resolvedImage =
+    imageUrl ?? `https://picsum.photos/seed/${slug}/600/400`;
+
+  return (
+    <Link
+      href={`/routes/${id}`}
+      className={cn(
+        "group relative flex flex-col rounded-2xl border border-border bg-card shadow-sm",
+        "hover:shadow-lg hover:shadow-primary/5 hover:border-primary/20",
+        "hover:scale-[1.02] transition-all duration-200",
+        "animate-in fade-in slide-in-from-bottom-4 duration-500",
+        "overflow-hidden"
+      )}
+    >
+      {/* ── Image ─────────────────────────────────────────────────────────── */}
+      <div className="relative overflow-hidden aspect-[3/2] bg-muted">
+        <img
+          src={`https://picsum.photos/seed/${slug}/600/400`}
+          alt={`${title} — ${categoryLabel} route in Ibiza`}
+          className={cn(
+            "w-full h-full object-cover",
+            "transition-transform duration-500 ease-out",
+            "group-hover:scale-110"
+          )}
+          loading="lazy"
+        />
+
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+        {/* Category chip — top left */}
+        <div className="absolute top-3 left-3">
+          <span className="inline-flex items-center rounded-full bg-card/80 backdrop-blur-sm border border-border px-2.5 py-1 text-xs font-medium text-foreground">
+            {categoryLabel}
+          </span>
+        </div>
+
+        {/* Difficulty badge — top right */}
+        <div className="absolute top-3 right-3">
+          <span
+            className={cn(
+              "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-sm",
+              difficultyConfig.className
+            )}
+          >
+            {difficultyConfig.label}
+          </span>
+        </div>
+      </div>
+
+      {/* ── Body ──────────────────────────────────────────────────────────── */}
+      <div className="flex flex-col flex-1 p-5 gap-3">
+        {/* Title */}
+        <h3 className="font-semibold text-base leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors duration-150">
+          {title}
+        </h3>
+
+        {/* Rating */}
+        {rating !== undefined && rating > 0 && (
+          <StarRating rating={rating} count={reviewCount} />
+        )}
+
+        {/* Distance / Duration chips */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+            <MapPin size={12} className="text-primary flex-shrink-0" />
+            {distanceKm.toFixed(1)} km
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+            <Clock size={12} className="text-primary flex-shrink-0" />
+            {formattedDuration}
+          </span>
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-border" />
+
+        {/* Price + CTA */}
+        <div className="flex items-center justify-between mt-auto">
+          <div className="flex flex-col">
+            <span className="text-xs text-muted-foreground leading-none mb-0.5">
+              From
+            </span>
+            <span className="text-lg font-bold text-foreground leading-none">
+              €{pricePerPerson.toFixed(0)}
+              <span className="text-xs font-normal text-muted-foreground ml-1">
+                / person
+              </span>
+            </span>
+          </div>
+
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold",
+              "bg-primary text-primary-foreground",
+              "group-hover:bg-primary/90 active:scale-95",
+              "transition-all duration-150"
+            )}
+          >
+            Book now
+            <ChevronRight
+              size={12}
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          </span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+
+
+
+  Waves,
+  TreePine,
+  Sunset,
+  Binoculars,
+  ArrowRight,
+  Star,
+  Clock,
+  MapPin,
+  ChevronRight,
+  Mail,
+  Mountain,
+} from "lucide-react";
+
+
+
+
+const CATEGORIES = [
+  {
+    label: "Coastal Cliffs",
+    icon: Waves,
+    description: "Dramatic sea-carved limestone edges",
+    seed: "coastal-cliffs",
+    color: "text-primary",
+  },
+  {
+    label: "Pine Forests",
+    icon: TreePine,
+    description: "Ancient aromatic pine canopies",
+    seed: "pine-forest",
+    color: "text-primary",
+  },
+  {
+    label: "Salt Flats",
+    icon: Binoculars,
+    description: "Flamingo habitat & shimmering pans",
+    seed: "salt-flats",
+    color: "text-primary",
+  },
+  {
+    label: "Sunset Viewpoints",
+    icon: Sunset,
+    description: "Iconic hilltop golden-hour vistas",
+    seed: "sunset-viewpoint",
+    color: "text-primary",
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    name: "Sofia Martínez",
+    location: "Barcelona, Spain",
+    text: "The Es Vedrà coastal path left me speechless. Our guide knew every hidden cove and the booking process was seamless.",
+    rating: 5,
+    avatar: "sofia-m",
+  },
+  {
+    name: "James Howell",
+    location: "London, UK",
+    text: "Absolutely the best way to experience Ibiza. The salt flats at sunrise with flamingos — I'll never forget it.",
+    rating: 5,
+    avatar: "james-h",
+  },
+  {
+    name: "Lena Brandt",
+    location: "Berlin, Germany",
+    text: "We did three routes in one week. Professional guides, small groups, and scenery that rivals anything in the Mediterranean.",
+    rating: 5,
+    avatar: "lena-b",
+  },
+];
+
+const DIFFICULTY_COLORS: Record<string, string> = {
+  easy: "bg-muted text-muted-foreground",
+  Easy: "bg-muted text-muted-foreground",
+  moderate: "bg-muted text-primary",
+  Moderate: "bg-muted text-primary",
+  hard: "bg-muted text-foreground",
+  Hard: "bg-muted text-foreground",
+};
+
+function RouteCard({ route }: { route: Route }) {
+  const title = route.title ?? route.name ?? "Unnamed Route";
+  const price = route.price_per_person ?? route.price ?? 0;
+  const durationHours =
+    route.duration_hours ??
+    (route.duration_minutes ? route.duration_minutes / 60 : null);
+  const imageUrl =
+    route.image_url ??
+    `https://picsum.photos/seed/${route.slug}/400/300`;
+
+  return (
+    <article className="group rounded-2xl border border-border bg-card shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 overflow-hidden flex flex-col">
+      <div className="relative overflow-hidden aspect-[4/3]">
+        <img
+          src={imageUrl}
+          alt={`Scenic view of ${title}`}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+        <span
+          className={cn(
+            "absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-xs font-medium",
+            DIFFICULTY_COLORS[route.difficulty] ?? "bg-muted text-muted-foreground"
+          )}
+        >
+          {route.difficulty}
+        </span>
+        {(route.rating ?? 0) > 0 && (
+          <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-background/80 backdrop-blur-sm rounded-full px-2.5 py-1">
+            <Star className="w-3.5 h-3.5 fill-primary text-primary" />
+            <span className="text-xs font-medium text-foreground">
+              {route.rating?.toFixed(1)}
+            </span>
+            {route.review_count ? (
+              <span className="text-xs text-muted-foreground">
+                ({route.review_count})
+              </span>
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      <div className="p-5 flex flex-col flex-1 gap-3">
+        <div>
+          <span className="text-xs font-medium text-primary uppercase tracking-widest">
+            {route.category}
+          </span>
+          <h3 className="mt-1 text-lg font-semibold text-foreground leading-snug">
+            {title}
+          </h3>
+          {route.short_description && (
+            <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+              {route.short_description}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center gap-4 text-sm text-muted-foreground mt-auto">
+          {durationHours && (
+            <span className="flex items-center gap-1.5">
+              <Clock className="w-4 h-4" />
+              {durationHours % 1 === 0
+                ? `${durationHours}h`
+                : `${durationHours.toFixed(1)}h`}
+            </span>
+          )}
+          {route.distance_km && (
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-4 h-4" />
+              {route.distance_km} km
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between pt-3 border-t border-border">
+          <div>
+            <span className="text-xs text-muted-foreground">From</span>
+            <p className="text-xl font-bold text-foreground">
+              €{Number(price).toFixed(0)}
+              <span className="text-sm font-normal text-muted-foreground ml-1">
+                / person
+              </span>
+            </p>
+          </div>
+          <Link
+            href={`/routes/${route.slug}`}
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground active:scale-95 transition-transform"
+          >
+            Book Now
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function StarRow({ count }: { count }) {
+  return (
+    <div className="flex items-center gap-0.5">
+      {Array.from({ length: count }).map((_, i) => (
+        <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+      ))}
+    </div>
+  );
+}
+
+function HomePage() {
+  const [routes, setRoutes] = useState<Route[]>([]);
+  const [loadingRoutes, setLoadingRoutes] = useState(true);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    const fetchRoutes = async () => {
+      try {
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/api/routes?limit=6`
+        );
+        if (res.ok) {
+          const data = await res.json();
+          setRoutes(Array.isArray(data) ? data : data.routes ?? data.items ?? []);
+        }
+      } catch {
+        // silently fail — show empty state
+      } finally {
+        setLoadingRoutes(false);
+      }
+    };
+    fetchRoutes();
+  }, []);
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+    }
+  };
+
+  return (
+    <div className="flex flex-col">
+      {/* ─── Hero ─────────────────────────────────────────────────────────── */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <img
+          src="https://picsum.photos/seed/ibiza-nature/1600/900"
+          alt="Aerial view of Ibiza's rugged natural coastline at golden hour"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background/90" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-24">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-primary mb-6">
+            <Mountain className="w-4 h-4" />
+            Expert-guided nature experiences
+          </span>
+
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground leading-[1.1] tracking-tight max-w-4xl mx-auto">
+            Discover Ibiza{" "}
+            <span className="text-primary">Beyond the Beach</span>
+          </h1>
+
+          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Trek ancient pine forests, stand atop dramatic sea cliffs, and
+            wander flamingo-filled salt flats. Real Ibiza awaits — one guided
+            route at a time.
+          </p>
+
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/routes"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-lg hover:opacity-90 active:scale-95 transition-all duration-200"
+            >
+              Browse Routes
+              <ArrowRight className="w-5 h-5" />
+            </a>
+            <Link
+              href="#how-it-works"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/60 backdrop-blur-sm px-6 py-3 text-base font-semibold text-foreground hover:bg-card active:scale-95 transition-all duration-200"
+            >
+              How It Works
+              <ChevronRight className="w-5 h-5" />
+            </a>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mx-auto">
+            {[
+              { label: "Curated Routes", value: "40+" },
+              { label: "Expert Guides", value: "12" },
+              { label: "Happy Hikers", value: "3,000+" },
+              { label: "Avg Rating", value: "4.9★" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-border bg-card/50 backdrop-blur-sm p-4"
+              >
+                <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce">
+          <div className="w-px h-8 bg-gradient-to-b from-transparent to-border" />
+          <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
+        </div>
+      </section>
+
+      {/* ─── Featured Categories ───────────────────────────────────────────── */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              Explore by Terrain
+            </h2>
+            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              Ibiza's wild interior and coastline offer four distinct landscapes
+              — each with its own magic.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CATEGORIES.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <Link
+                  key={cat.label}
+                  href={`/routes?category=${encodeURIComponent(cat.label.toLowerCase().replace(" ", "-"))}`}
+                  className="group rounded-2xl border border-border bg-card shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 overflow-hidden"
+                >
+                  <div className="relative h-36 overflow-hidden">
+                    <img
+                      src={`https://picsum.photos/seed/${cat.seed}/400/200`}
+                      alt={`${cat.label} landscape in Ibiza`}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                    <div className="absolute bottom-3 left-3 rounded-xl bg-card/70 backdrop-blur-sm p-2">
+                      <Icon className={cn("w-5 h-5", cat.color)} />
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-foreground">{cat.label}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {cat.description}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
+                      Explore routes
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── How It Works ─────────────────────────────────────────────────── */}
+      <section id="how-it-works" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              How It Works
+            </h2>
+            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              From browsing to boots-on-ground in three easy steps.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                step: "01",
+                title: "Pick Your Route",
+                desc: "Browse 40+ curated trails filtered by difficulty, duration, and terrain type.",
+                icon: MapPin,
+              },
+              {
+                step: "02",
+                title: "Choose a Date & Book",
+                desc: "Select an available slot, choose your group size, and secure your spot instantly.",
+                icon: Clock,
+              },
+              {
+                step: "03",
+                title: "Meet Your Guide",
+                desc: "Show up at the meeting point — everything else is handled by our expert local guides.",
+                icon: Mountain,
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-border bg-card p-6 shadow-sm flex flex-col gap-4"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="rounded-xl bg-primary/10 p-3">
+                      <Icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <span className="text-4xl font-black text-muted-foreground/20 leading-none">
+                      {item.step}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Featured Routes ───────────────────────────────────────────────── */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+                Featured Routes
+              </h2>
+              <p className="mt-2 text-muted-foreground">
+                Handpicked experiences for every kind of nature lover.
+              </p>
+            </div>
+            <Link
+              href="/routes"
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:opacity-80 transition-opacity shrink-0"
+            >
+              View all routes
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          {loadingRoutes ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden animate-pulse"
+                >
+                  <div className="aspect-[4/3] bg-muted" />
+                  <div className="p-5 space-y-3">
+                    <div className="h-3 bg-muted rounded-full w-1/3" />
+                    <div className="h-5 bg-muted rounded-full w-3/4" />
+                    <div className="h-3 bg-muted rounded-full w-full" />
+                    <div className="h-3 bg-muted rounded-full w-2/3" />
+                    <div className="pt-3 border-t border-border flex justify-between items-center">
+                      <div className="h-8 bg-muted rounded-full w-20" />
+                      <div className="h-9 bg-muted rounded-lg w-24" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : routes.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {routes.map((route) => (
+                <RouteCard key={route.id} route={route} />
+              ))}
+            </div>
+          ) : (
+            /* Fallback placeholder cards when API is unavailable */
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  id: 1,
+                  slug: "es-vedra-coastal-path",
+                  title: "Es Vedrà Coastal Path",
+                  category: "coastal",
+                  difficulty: "Moderate",
+                  distance_km: 8.5,
+                  duration_hours: 4,
+                  price_per_person: 55,
+                  rating: 4.9,
+                  review_count: 142,
+                  short_description:
+                    "Traverse dramatic sea cliffs overlooking Ibiza's most mystical rock.",
+                  image_url: "https://picsum.photos/seed/es-vedra/400/300",
+                },
+                {
+                  id: 2,
+                  slug: "ses-salines-salt-flats",
+                  title: "Ses Salines Salt Flats",
+                  category: "wildlife",
+                  difficulty: "Easy",
+                  distance_km: 6,
+                  duration_hours: 2.5,
+                  price_per_person: 25,
+                  rating: 4.8,
+                  review_count: 98,
+                  short_description:
+                    "Wander flamingo habitat across shimmering pink salt pans at sunrise.",
+                  image_url: "https://picsum.photos/seed/salt-flats-ibiza/400/300",
+                },
+                {
+                  id: 3,
+                  slug: "pine-forest-interior",
+                  title: "Santa Agnès Pine Circuit",
+                  category: "forest",
+                  difficulty: "Easy",
+                  distance_km: 5.2,
+                  duration_hours: 2,
+                  price_per_person: 30,
+                  rating: 4.7,
+                  review_count: 76,
+                  short_description:
+                    "Loop through fragrant pine woodland bursting with wildflowers.",
+                  image_url: "https://picsum.photos/seed/pine-ibiza/400/300",
+                },
+                {
+                  id: 4,
+                  slug: "cap-blanc-aquifer",
+                  title: "Cap Blanc Underground",
+                  category: "geological",
+                  difficulty: "Moderate",
+                  distance_km: 4.5,
+                  duration_hours: 3,
+                  price_per_person: 45,
+                  rating: 4.9,
+                  review_count: 54,
+                  short_description:
+                    "Descend into ancient caves and crystalline underground pools.",
+                  image_url: "https://picsum.photos/seed/cave-ibiza/400/300",
+                },
+                {
+                  id: 5,
+                  slug: "sa-talaia-summit",
+                  title: "Sa Talaia Summit Trek",
+                  category: "mountain",
+                  difficulty: "Hard",
+                  distance_km: 12,
+                  duration_hours: 5.5,
+                  price_per_person: 65,
+                  rating: 5.0,
+                  review_count: 38,
+                  short_description:
+                    "Conquer Ibiza's highest peak for 360° island panoramas.",
+                  image_url: "https://picsum.photos/seed/summit-ibiza/400/300",
+                },
+                {
+                  id: 6,
+                  slug: "sunset-benirras-walk",
+                  title: "Benirràs Sunset Walk",
+                  category: "viewpoint",
+                  difficulty: "Easy",
+                  distance_km: 3.5,
+                  duration_hours: 1.5,
+                  price_per_person: 20,
+                  rating: 4.8,
+                  review_count: 211,
+                  short_description:
+                    "Catch Ibiza's legendary sunset from a dramatic clifftop perch.",
+                  image_url: "https://picsum.photos/seed/sunset-ibiza/400/300",
+                },
+              ].map((route) => (
+                <RouteCard key={route.id} route={route} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ─── Testimonials ─────────────────────────────────────────────────── */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              What Hikers Say
+            </h2>
+            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              Real stories from real adventurers who traded beach towels for
+              trail dust.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TESTIMONIALS.map((t) => (
+              <div
+                key={t.name}
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm flex flex-col gap-4"
+              >
+                <StarRow count={t.rating} />
+                <p className="text-sm text-foreground leading-relaxed flex-1">
+                  &ldquo;{t.text}&rdquo;
+                </p>
+                <div className="flex items-center gap-3 pt-4 border-t border-border">
+                  <img
+                    src={`https://picsum.photos/seed/${t.avatar}/100/100`}
+                    alt={`Portrait of ${t.name}`}
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">{t.name}</p>
+                    <p className="text-xs text-muted-foreground">{t.location}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Newsletter ────────────────────────────────────────────────────── */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-sm">
+            <div className="flex justify-center mb-5">
+              <div className="rounded-xl bg-primary/10 p-4">
+                <Mail className="w-7 h-7 text-primary" />
+              </div>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+              Stay in the Loop
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Get seasonal route drops, early-bird discounts, and wild Ibiza
+              dispatches straight to your inbox.
+            </p>
+
+            {subscribed ? (
+              <div className="mt-8 rounded-xl border border-border bg-muted px-6 py-4">
+                <p className="text-sm font-medium text-foreground">
+                  🌿 You're in! Watch your inbox for Ibiza nature goodness.
+                </p>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="mt-8 flex flex-col sm:flex-row gap-3"
+              >
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="your@email.com"
+                  className="flex-1 rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground active:scale-95 transition-transform hover:opacity-90 whitespace-nowrap"
+                >
+                  Subscribe Free
+                </button>
+              </form>
+            )}
+
+            <p className="mt-4 text-xs text-muted-foreground">
+              No spam, ever. Unsubscribe with one click.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(HomePage));
+    </script>
+</body>
+</html>
